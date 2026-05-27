@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pattern Searching System</title>
+</head>
+<body>
+
+    <h1>Pattern Searching System</h1>
+
+    <form method="POST">
+
+        <label>Enter Text:</label><br>
+        <textarea name="text" rows="6" cols="50"></textarea><br><br>
+
+        <label>Enter Pattern:</label><br>
+        <input type="text" name="pattern"><br><br>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    {% if pattern %}
+
+        <h2>Results</h2>
+
+        <p><strong>Text:</strong> {{ text }}</p>
+        <p><strong>Pattern:</strong> {{ pattern }}</p>
+
+        {% if positions %}
+            <p>Pattern found at positions:</p>
+            <ul>
+                {% for pos in positions %}
+                    <li>{{ pos }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Pattern not found.</p>
+        {% endif %}
+
+    {% endif %}
+
+</body>
+</html>
